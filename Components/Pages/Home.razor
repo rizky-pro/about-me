@@ -1,0 +1,262 @@
+@page "/"
+
+<PageTitle>Moch Rizky Aditya — C# Programmer</PageTitle>
+
+@* ===================== NAVBAR ===================== *@
+<nav id="navbar" class="fixed inset-x-0 top-0 z-50">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <a href="#hero" class="text-lg font-bold tracking-tight text-white">
+            Moch Rizky <span class="text-accent">Aditya</span>
+        </a>
+        <button id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"
+                class="rounded-md p-2 text-zinc-200 hover:bg-white/10">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" class="h-6 w-6">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+        </button>
+        <div id="nav-menu" class="hidden items-center gap-6 text-sm font-medium md:flex">
+            <a href="#summary">Summary</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
+</nav>
+
+@* ===================== [DESIGN-HERO] ===================== *@
+<header id="hero" class="relative flex min-h-screen items-center justify-center overflow-hidden">
+    @* Parallax background layers *@
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div data-parallax="0.18" class="parallax-layer -inset-y-32 inset-x-0 bg-grid"></div>
+        <div data-parallax="0.35" class="parallax-layer -top-24 -left-24 h-96 w-96 rounded-full bg-cyan-500/20 blur-3xl"></div>
+        <div data-parallax="0.5" class="parallax-layer top-1/3 -right-24 h-[22rem] w-[22rem] rounded-full bg-indigo-500/20 blur-3xl"></div>
+        <div data-parallax="0.28" class="parallax-layer bottom-0 left-1/4 h-64 w-64 rounded-full bg-fuchsia-500/10 blur-3xl"></div>
+    </div>
+
+    @* [CONTENT-HERO] *@
+    <div class="reveal relative z-10 px-6 text-center">
+        <h1 class="text-5xl font-extrabold tracking-tight text-white md:text-7xl">
+            Moch Rizky Aditya
+        </h1>
+        <p class="mt-4 text-xl font-medium text-accent md:text-2xl">C# Programmer</p>
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <a href="#projects"
+               class="rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-zinc-950 transition hover:brightness-110">
+                View Projects
+            </a>
+            <a href="#contact"
+               class="rounded-lg px-6 py-3 text-sm font-semibold text-zinc-100 ring-1 ring-white/20 transition hover:bg-white/10">
+                Contact Me
+            </a>
+        </div>
+    </div>
+
+    <a href="#summary" aria-label="Scroll to summary"
+       class="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-zinc-400 transition hover:text-accent">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-8 w-8 animate-bounce">
+            <path d="M6 9l6 6 6-6" />
+        </svg>
+    </a>
+</header>
+
+<main>
+    @* ===================== [CONTENT-SUMMARY] ===================== *@
+    <section id="summary" class="relative overflow-hidden py-24">
+        <div data-parallax="0.22" aria-hidden="true"
+             class="parallax-layer pointer-events-none -right-32 top-10 h-72 w-72 rounded-full bg-cyan-500/10 blur-3xl"></div>
+        <div class="reveal mx-auto max-w-4xl px-6">
+            <p class="text-sm font-semibold uppercase tracking-widest text-accent">Summary</p>
+            <h2 class="mt-2 text-3xl font-bold text-white md:text-4xl">About Me</h2>
+            <p class="mt-6 text-lg leading-relaxed text-zinc-300">
+                I am a seasoned C# programmer with years of hands-on experience building desktop and web
+                applications — and I have also developed mobile apps and 2D games. Right now, my focus is on
+                learning AI harness engineering: designing how AI is wired into the software I build, and
+                deciding which data to feed it so the results are fast, accurate, and genuinely useful.
+            </p>
+            <p class="mt-4 leading-relaxed text-zinc-400">
+                The reason this matters is simple: an AI only gives good results when it is given clear,
+                well-organized data. If the data going in is messy or incomplete, the answers coming out will
+                be messy too. The results speak for themselves: McKinsey found that AI can cut the workload of
+                reviewing bank transactions by up to 50% and reduce manual checking time by more than 40%, and
+                a Deloitte survey found that companies using AI in their finance operations finished routine
+                tasks 40% faster. That is exactly why careful harness engineering — choosing the right data and
+                guiding the AI properly — is so important: it makes the information we handle faster to process
+                and more accurate to rely on.
+            </p>
+        </div>
+    </section>
+
+    @* ===================== [CONTENT-SKILLS] ===================== *@
+    <section id="skills" class="relative py-24">
+        <div class="reveal mx-auto max-w-6xl px-6">
+            <p class="text-sm font-semibold uppercase tracking-widest text-accent">Skills</p>
+            <h2 class="mt-2 text-3xl font-bold text-white md:text-4xl">Tech Stack &amp; Expertise</h2>
+            <ul class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                @foreach (var skill in Skills)
+                {
+                    <li class="rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-zinc-200 transition hover:border-accent/50 hover:text-accent">
+                        @skill
+                    </li>
+                }
+            </ul>
+        </div>
+    </section>
+
+    @* ===================== [CONTENT-PROJECTS] ===================== *@
+    <section id="projects" class="relative overflow-hidden py-24">
+        <div data-parallax="0.25" aria-hidden="true"
+             class="parallax-layer pointer-events-none -left-32 bottom-10 h-72 w-72 rounded-full bg-indigo-500/10 blur-3xl"></div>
+        <div class="reveal mx-auto max-w-6xl px-6">
+            <p class="text-sm font-semibold uppercase tracking-widest text-accent">Projects</p>
+            <h2 class="mt-2 text-3xl font-bold text-white md:text-4xl">Showcase</h2>
+            <div class="mt-10 max-w-3xl rounded-2xl border border-white/10 bg-white/5 p-8 transition hover:border-accent/40">
+                <h3 class="text-xl font-bold text-white">Simple Exam — Online Quiz &amp; Exam Website.</h3>
+                <p class="mt-3 leading-relaxed text-zinc-300">
+                    A web platform for online quizzes and exams: Google sign-in, timed exams with auto-save,
+                    randomized questions on every attempt, instant scorecards with detailed answer review,
+                    group enrollment for schools and companies, and secure payments via Midtrans. Trusted by
+                    5,000+ learners across 25+ countries, with 12,000+ exams taken on 100+ topics.
+                </p>
+                @* [CONTENT-PROJECTS] Project link button intentionally left empty — URL will be added later *@
+                <a data-project-link aria-disabled="true"
+                   class="mt-6 inline-block min-w-36 rounded-lg bg-accent-soft px-5 py-2.5 text-sm font-semibold text-accent ring-1 ring-accent/40"></a>
+            </div>
+        </div>
+    </section>
+
+    @* ===================== [CONTENT-EXPERIENCE] ===================== *@
+    <section id="experience" class="relative py-24">
+        <div class="reveal mx-auto max-w-4xl px-6">
+            <p class="text-sm font-semibold uppercase tracking-widest text-accent">Experience</p>
+            <h2 class="mt-2 text-3xl font-bold text-white md:text-4xl">Work History</h2>
+            <ol class="mt-10 ml-2 space-y-8 border-l border-white/10">
+                @foreach (var job in Experience)
+                {
+                    <li class="relative pl-8">
+                        <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full bg-accent ring-4 ring-accent/20"></span>
+                        <p class="text-sm font-medium text-accent">@job.Period</p>
+                        <h3 class="mt-1 text-lg font-semibold text-white">@job.Role, @job.Company</h3>
+                        @if (!string.IsNullOrEmpty(job.Description))
+                        {
+                            <p class="mt-1 leading-relaxed text-zinc-400">@job.Description</p>
+                        }
+                    </li>
+                }
+            </ol>
+        </div>
+    </section>
+
+    @* ===================== [CONTENT-EDUCATION] / [CONTENT-CERTIFICATIONS] / [CONTENT-PERSONAL] ===================== *@
+    <section id="education" class="relative overflow-hidden py-24">
+        <div data-parallax="0.2" aria-hidden="true"
+             class="parallax-layer pointer-events-none -right-24 top-16 h-64 w-64 rounded-full bg-cyan-500/10 blur-3xl"></div>
+        <div class="reveal mx-auto max-w-6xl px-6">
+            <p class="text-sm font-semibold uppercase tracking-widest text-accent">Background</p>
+            <h2 class="mt-2 text-3xl font-bold text-white md:text-4xl">Education &amp; Certifications</h2>
+            <div class="mt-10 grid gap-6 md:grid-cols-3">
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+                    <h3 class="text-lg font-semibold text-white">Education</h3>
+                    <p class="mt-3 leading-relaxed text-zinc-300">
+                        Bachelor of Information Technology (S1), University of Brawijaya, March 2016 — GPA: 3.69
+                    </p>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+                    <h3 class="text-lg font-semibold text-white">Certifications</h3>
+                    <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-zinc-300">
+                        <li>Certificate of Competency: Junior Programmer, National Professional Certification Agency (BNSP), March 2017</li>
+                        <li>IT Software Competency Training Certificate, Ministry of Manpower of the Republic of Indonesia, January 2017</li>
+                        <li>IC3 (Internet Core Competency) Certification, 2015</li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+                    <h3 class="text-lg font-semibold text-white">Personal</h3>
+                    <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-zinc-300">
+                        <li>Birthplace and date: Garut, 18 August 1993</li>
+                        <li>Religion: Islam</li>
+                        <li>Hobbies: Swimming, Mountain Hiking</li>
+                        <li>Other activities: Built library applications for UPTD SMAN 1 Ngadiluwih, Kediri (2013) and SMPN 2 Semen, Kediri (2014). Teaching Assistant, Basic Programming course, University of Brawijaya (2012).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @* ===================== [CONTENT-CONTACT] ===================== *@
+    <section id="contact" class="relative py-24">
+        <div class="reveal mx-auto max-w-4xl px-6 text-center">
+            <p class="text-sm font-semibold uppercase tracking-widest text-accent">Contact</p>
+            <h2 class="mt-2 text-3xl font-bold text-white md:text-4xl">Get in Touch</h2>
+            <ul class="mt-10 grid gap-4 text-left sm:grid-cols-2">
+                <li class="rounded-lg border border-white/10 bg-white/5 px-5 py-4">
+                    <span class="block text-xs font-semibold uppercase tracking-wider text-zinc-500">Location</span>
+                    <span class="mt-1 block text-zinc-200">Jakarta Timur, Indonesia</span>
+                </li>
+                <li class="rounded-lg border border-white/10 bg-white/5 px-5 py-4">
+                    <span class="block text-xs font-semibold uppercase tracking-wider text-zinc-500">Phone</span>
+                    <a href="tel:+628999075895" class="mt-1 block text-zinc-200 transition hover:text-accent">+628999075895</a>
+                </li>
+                <li class="rounded-lg border border-white/10 bg-white/5 px-5 py-4">
+                    <span class="block text-xs font-semibold uppercase tracking-wider text-zinc-500">Email</span>
+                    <a href="mailto:rizky.office@gmail.com" class="mt-1 block break-all text-zinc-200 transition hover:text-accent">rizky.office@gmail.com</a>
+                </li>
+                <li class="rounded-lg border border-white/10 bg-white/5 px-5 py-4">
+                    <span class="block text-xs font-semibold uppercase tracking-wider text-zinc-500">LinkedIn</span>
+                    <a href="https://linkedin.com/in/rizky-dev" target="_blank" rel="noopener" class="mt-1 block break-all text-zinc-200 transition hover:text-accent">https://linkedin.com/in/rizky-dev</a>
+                </li>
+                <li class="rounded-lg border border-white/10 bg-white/5 px-5 py-4">
+                    <span class="block text-xs font-semibold uppercase tracking-wider text-zinc-500">GitHub 1</span>
+                    <a href="https://github.com/rizkydev" target="_blank" rel="noopener" class="mt-1 block break-all text-zinc-200 transition hover:text-accent">https://github.com/rizkydev</a>
+                </li>
+                <li class="rounded-lg border border-white/10 bg-white/5 px-5 py-4">
+                    <span class="block text-xs font-semibold uppercase tracking-wider text-zinc-500">GitHub 2</span>
+                    <a href="https://github.com/rizky-pro" target="_blank" rel="noopener" class="mt-1 block break-all text-zinc-200 transition hover:text-accent">https://github.com/rizky-pro</a>
+                </li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+<footer class="border-t border-white/10 py-8 text-center text-sm text-zinc-500">
+    © @DateTime.UtcNow.Year Moch Rizky Aditya
+</footer>
+
+@code {
+    private static readonly string[] Skills =
+    {
+        "C#",
+        "VB.NET",
+        "CHTML / Razor",
+        "AI Harness Engineering (Prompt & Context Engineering)",
+        "WinForm & WebForm",
+        "ASP.NET Framework",
+        ".NET Core",
+        "REST API",
+        "SAP Crystal Reports",
+        "SQL Server Reporting Services",
+        "Xamarin / MAUI",
+        "2D Game (Unity)",
+        "Machine Learning .NET (Classification)"
+    };
+
+    private record Job(string Period, string Role, string Company, string? Description);
+
+    private static readonly Job[] Experience =
+    {
+        new("2023 – Present", "Programmer", "PT SISI (client: PT ANTAM)", "Developed the Mining Business Process Digitalization using .NET Core, IIS, and SQL Server."),
+        new("2023", "Programmer", "Berca Hardayaperkasa (client: PT ANTAM)", "Developed the SPPD & Reporting System using .NET Core, .NET Framework, IIS, and SQL Server."),
+        new("2023", "Programmer", "UNICTIVE (client: Pertamina)", "Built the backend for a mobile application, the Attendance & Employee Management System, using .NET Core, REST API, IIS, and SQL Server."),
+        new("2020 - 2022", "Junior Programmer", "SOECHI GROUP", "Developed internal Shipping and Office Systems using ASP.NET, REST API, IIS, and SQL Server."),
+        new("2019", "Software Engineer / Programmer", "Global Inovasi Cahaya", "Developed a Hospital System product using Node.js, MongoDB, MySQL, and WinForm C#."),
+        new("2018 - 2019", "Junior Programmer", "Praisindo Teknologi", "Developed a Bond System product using an internal framework and SQL Server."),
+        new("2018", "Software Developer", "Korosi Specindo", "Built an Employee Performance Appraisal application using SAP Crystal Reports, SQL Server, and WinForm C#."),
+        new("2017", "Software Developer", "BOSNET Distribution Indonesia", "Developed an ERP product using Xamarin, SQLite, an internal framework, and SQL Server."),
+        new("2017", "Junior Programmer (Job Training)", "Ministry of Manpower of the Republic of Indonesia, BBPLK Bekasi", null),
+        new("2016", "Isometric Admin (Internship)", "IKPT", null),
+        new("2016", "Junior Programmer (Internship)", "RAPTOR POS Indonesia", "Developed a Point of Sale product integrated with cash registers, scanners, and printers using WinForm VB and SQL Server."),
+        new("2014", "IT Assistant (Field Work Practice)", "Food Security Office of Kediri City", null)
+    };
+}

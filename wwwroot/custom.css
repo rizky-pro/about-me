@@ -1,0 +1,117 @@
+/* ===== Base ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Jaminan tidak ada horizontal scroll (clip tidak membuat scroll container baru) */
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  background-color: #09090b; /* zinc-950 fallback */
+}
+
+section,
+header {
+  scroll-margin-top: 4.5rem;
+}
+
+/* Hero setinggi viewport yang benar-benar terlihat di mobile browser (svh) */
+@supports (min-height: 100svh) {
+  #hero {
+    min-height: 100svh;
+  }
+}
+
+/* ===== Parallax layers (transform di-set oleh js/main.js) ===== */
+.parallax-layer {
+  position: absolute;
+  will-change: transform;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* ===== Reveal on scroll ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* ===== Navbar ===== */
+#navbar {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#navbar.scrolled {
+  background-color: rgba(9, 9, 11, 0.82);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+#nav-menu a {
+  color: #d4d4d8;
+  transition: color 0.2s ease;
+}
+
+#nav-menu a:hover {
+  color: #22d3ee;
+}
+
+@media (max-width: 767px) {
+  #nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem 1.5rem 1rem;
+    background-color: rgba(9, 9, 11, 0.97);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  #nav-menu.open {
+    display: flex;
+  }
+
+  #nav-menu a {
+    padding: 0.5rem 0;
+  }
+}
+
+@media (min-width: 768px) {
+  #nav-toggle {
+    display: none;
+  }
+}
+
+/* ===== Reduced motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .animate-bounce {
+    animation: none;
+  }
+}
